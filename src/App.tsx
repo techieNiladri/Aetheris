@@ -15,6 +15,18 @@ const projects = [
     ],
   },
   {
+    name: 'Monolith',
+    type: 'Architecture website concept',
+    image: './work/monolith-screenshot.jpg',
+    alt: 'Monolith home page with architectural imagery and its headline',
+    description: 'I built Monolith as an architecture studio concept, combining architectural imagery, motion, and a minimal layout. A separate page, The Archive, brings together my current projects with previews and links to explore each one.',
+    stack: '',
+    links: [
+      { label: 'View concept', href: 'https://monolith-archive-phi.vercel.app/' },
+      { label: 'Explore the Archive', href: 'https://monolith-archive-phi.vercel.app/archive/' },
+    ],
+  },
+  {
     name: 'Neural-Decider',
     type: 'AI-assisted reflection experiment',
     image: './work/neural-decider-screenshot.png',
@@ -137,7 +149,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number]; key?: Re
         <div className="project-meta"><span>{project.type}</span></div>
         <h2>{project.name}</h2>
         <p>{project.description}</p>
-        <p className="project-stack">{project.stack}</p>
+        {project.stack && <p className="project-stack">{project.stack}</p>}
         <div className="project-links">{project.links.map((link) => <a href={link.href} target="_blank" rel="noreferrer" key={link.label}>{link.label}<ArrowUpRight size={14} aria-hidden="true" /></a>)}</div>
       </div>
     </article>
